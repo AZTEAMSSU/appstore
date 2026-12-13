@@ -134,12 +134,22 @@ def main():
                 ext_list = json.load(f)
             if isinstance(ext_list, dict):
                 ext_list = ext_list.get("apps", [])
-            existing_pkgs = {a.get("packageName") for a in apps}
             for e in ext_list:
                 if not isinstance(e, dict):
                     continue
                 pkg = e.get("packageName") or e.get("id") or ""
-                if pkg and pkg in existing_pkgs:
+                new_ver = int(e.get("versionCode", 0) or 0)
+                # If package already exists, replace only when new version is higher
+                skip = False
+                for i, a in enumerate(list(apps)):
+                    if a.get("packageName") == pkg and pkg:
+                        old_ver = int(a.get("versionCode", 0) or 0)
+                        if new_ver > old_ver:
+                            apps.pop(i)
+                        else:
+                            skip = True
+                        break
+                if skip:
                     continue
                 entry = {
                     "id": e.get("id", pkg),
@@ -152,12 +162,11 @@ def main():
                     "apk": e.get("apk", ""),
                     "size": e.get("size", 0)
                 }
-                if args.base_url and entry["apk"] and not entry["apk"].startswith("http"):
-                    entry["apk"] = args.base_url.rstrip("/") + "/" + entry["apk"].lstrip("/")
-                if args.base_url and entry["icon"] and not entry["icon"].startswith("http"):
-                    entry["icon"] = args.base_url.rstrip("/") + "/" + entry["icon"].lstrip("/")
+                if args.base_url and entry["apk"] and not str(entry["apk"]).startswith("http"):
+                    entry["apk"] = args.base_url.rstrip("/") + "/" + str(entry["apk"]).lstrip("/")
+                if args.base_url and entry["icon"] and not str(entry["icon"]).startswith("http"):
+                    entry["icon"] = args.base_url.rstrip("/") + "/" + str(entry["icon"]).lstrip("/")
                 apps.append(entry)
-                existing_pkgs.add(pkg)
         except Exception as ex:
             print("Erro ao ler external:", ex)
 
