@@ -1,0 +1,12 @@
+﻿[
+  {
+    "name": "ONE P2P",
+    "packageName": "com.newone.tv",
+    "versionName": "2.0.1",
+    "versionCode": 20,
+    "description": "ONE P2P (download externo)",
+    "icon": "",
+    "apk": "https://p2p.onetv.plus/new_one_2.0.1.apk",
+    "size": 145752064
+  }
+]

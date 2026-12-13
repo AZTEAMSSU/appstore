@@ -49,6 +49,7 @@ def main():
     parser.add_argument("--store-name", default="Minha Loja TV")
     parser.add_argument("--base-url", default="", help="Optional absolute base URL for catalog assets")
     parser.add_argument("--aapt", default=None, help="Path to aapt executable")
+    parser.add_argument("--external", default="external-apps.json", help="JSON file with external app links")
     args = parser.parse_args()
 
     global AAPT
@@ -124,6 +125,41 @@ def main():
                 entry["icon"] = args.base_url.rstrip("/") + "/" + entry["icon"]
             entry["apk"] = args.base_url.rstrip("/") + "/" + entry["apk"]
         apps.append(entry)
+
+    # Merge external links (optional)
+    ext_path = args.external
+    if ext_path and os.path.exists(ext_path):
+        try:
+            with open(ext_path, "r", encoding="utf-8") as f:
+                ext_list = json.load(f)
+            if isinstance(ext_list, dict):
+                ext_list = ext_list.get("apps", [])
+            existing_pkgs = {a.get("packageName") for a in apps}
+            for e in ext_list:
+                if not isinstance(e, dict):
+                    continue
+                pkg = e.get("packageName") or e.get("id") or ""
+                if pkg and pkg in existing_pkgs:
+                    continue
+                entry = {
+                    "id": e.get("id", pkg),
+                    "name": e.get("name", pkg),
+                    "packageName": pkg,
+                    "versionName": e.get("versionName", ""),
+                    "versionCode": e.get("versionCode", 0),
+                    "description": e.get("description", ""),
+                    "icon": e.get("icon", ""),
+                    "apk": e.get("apk", ""),
+                    "size": e.get("size", 0)
+                }
+                if args.base_url and entry["apk"] and not entry["apk"].startswith("http"):
+                    entry["apk"] = args.base_url.rstrip("/") + "/" + entry["apk"].lstrip("/")
+                if args.base_url and entry["icon"] and not entry["icon"].startswith("http"):
+                    entry["icon"] = args.base_url.rstrip("/") + "/" + entry["icon"].lstrip("/")
+                apps.append(entry)
+                existing_pkgs.add(pkg)
+        except Exception as ex:
+            print("Erro ao ler external:", ex)
 
     catalog = {
         "storeName": args.store_name,
