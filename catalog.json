@@ -5,6 +5,17 @@
       "id": "com.newone.tv",
       "name": "ONE P2P",
       "packageName": "com.newone.tv",
+      "versionName": "1.0.19",
+      "versionCode": 20,
+      "description": "",
+      "icon": "icons/com.newone.tv.xml",
+      "apk": "apps/p2pnovo.apk",
+      "size": 36051339
+    },
+    {
+      "id": "com.newone.tv",
+      "name": "ONE P2P",
+      "packageName": "com.newone.tv",
       "versionName": "2.0.1",
       "versionCode": 20,
       "description": "ONE P2P (download externo)",
