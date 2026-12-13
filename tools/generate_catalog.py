@@ -20,10 +20,12 @@ def parse_badging(text):
         info["package"] = m.group(1)
         info["versionCode"] = m.group(2)
         info["versionName"] = m.group(3)
-    m = re.search(r"application: label='([^']*)' icon='([^']*)'", text)
+    m = re.search(r"application: label='([^']*)' icon='([^']*)'(?: banner='([^']*)')?", text)
     if m:
         info["label"] = m.group(1)
         info["icon"] = m.group(2)
+        if m.group(3):
+            info["banner"] = m.group(3)
     else:
         m = re.search(r"application-label:'([^']*)'", text)
         if m:
@@ -87,6 +89,9 @@ def main():
         except ValueError:
             version_code = 1
         icon_path = info.get("icon", "")
+        banner_path = info.get("banner", "")
+        if icon_path.lower().endswith(".xml") and banner_path:
+            icon_path = banner_path
 
         # copy apk (skip if already in destination)
         out_apk_name = fn
