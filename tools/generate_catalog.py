@@ -128,12 +128,14 @@ def main():
 
     # Merge external links (optional)
     ext_path = args.external
+    print("DEBUG external path:", ext_path, "exists:", os.path.exists(ext_path))
     if ext_path and os.path.exists(ext_path):
         try:
             with open(ext_path, "r", encoding="utf-8-sig") as f:
                 ext_list = json.load(f)
             if isinstance(ext_list, dict):
                 ext_list = ext_list.get("apps", [])
+            print("DEBUG external entries:", len(ext_list))
             for e in ext_list:
                 if not isinstance(e, dict):
                     continue
