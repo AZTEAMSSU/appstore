@@ -138,19 +138,7 @@ def main():
                 if not isinstance(e, dict):
                     continue
                 pkg = e.get("packageName") or e.get("id") or ""
-                new_ver = int(e.get("versionCode", 0) or 0)
-                # If package already exists, replace only when new version is higher
-                skip = False
-                for i, a in enumerate(list(apps)):
-                    if a.get("packageName") == pkg and pkg:
-                        old_ver = int(a.get("versionCode", 0) or 0)
-                        if new_ver >= old_ver:
-                            apps.pop(i)
-                        else:
-                            skip = True
-                        break
-                if skip:
-                    continue
+                # Keep all entries (allow same package multiple times)
                 entry = {
                     "id": e.get("id", pkg),
                     "name": e.get("name", pkg),
