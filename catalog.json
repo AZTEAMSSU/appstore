@@ -24,6 +24,28 @@
       "size": 19501040
     },
     {
+      "id": "com.baixador.app",
+      "name": "baixador de app",
+      "packageName": "com.baixador.app",
+      "versionName": "1.3",
+      "versionCode": 4,
+      "description": "",
+      "icon": "icons/com.baixador.app.png",
+      "apk": "apps/baixador-de-app.apk",
+      "size": 287193
+    },
+    {
+      "id": "com.example.appstoretv",
+      "name": "Loja Azteam",
+      "packageName": "com.example.appstoretv",
+      "versionName": "1.0",
+      "versionCode": 1,
+      "description": "",
+      "icon": "icons/com.example.appstoretv.png",
+      "apk": "apps/loja_azteam.apk",
+      "size": 6088084
+    },
+    {
       "id": "com.newone.tv",
       "name": "ONE P2P",
       "packageName": "com.newone.tv",
