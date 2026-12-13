@@ -144,7 +144,7 @@ def main():
                 for i, a in enumerate(list(apps)):
                     if a.get("packageName") == pkg and pkg:
                         old_ver = int(a.get("versionCode", 0) or 0)
-                        if new_ver > old_ver:
+                        if new_ver >= old_ver:
                             apps.pop(i)
                         else:
                             skip = True
