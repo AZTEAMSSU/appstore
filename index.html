@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Painel da Loja de Apps</title>
+<style>
+  body { font-family: Arial, sans-serif; margin: 0; background: #121212; color: #fff; }
+  .container { max-width: 1100px; margin: 0 auto; padding: 20px; }
+  h1 { color: #00E5FF; }
+  .card { background: #1E1E1E; border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+  input, textarea { width: 100%; padding: 10px; margin: 6px 0; border-radius: 8px; border: 1px solid #333; background: #121212; color: #fff; box-sizing: border-box; }
+  button { background: #00E5FF; color: #000; border: none; padding: 10px 16px; border-radius: 8px; cursor: pointer; font-weight: bold; margin-right: 8px; }
+  button.secondary { background: #333; color: #fff; }
+  button.danger { background: #ff5252; color: #fff; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { padding: 10px; border-bottom: 1px solid #333; text-align: left; vertical-align: top; }
+  .row { display: flex; gap: 16px; flex-wrap: wrap; }
+  .col { flex: 1; min-width: 280px; }
+  .small { font-size: 12px; color: #aaa; }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>Painel da Loja de Apps</h1>
+  <p class="small">Gerencie o catálogo (catalog.json) que será hospedado em seu site. Após editar, clique em "Exportar catalog.json" e envie o arquivo (e os APKs/ícones) para seu hosting.</p>
+
+  <div class="card">
+    <h2>Configurações da loja</h2>
+    <label>Nome da loja</label>
+    <input id="storeName" placeholder="Minha Loja" />
+    <label>URL base dos arquivos (opcional)</label>
+    <input id="baseUrl" placeholder="https://seusite.com/apps" />
+  </div>
+
+  <div class="card">
+    <h2>Adicionar / Editar app</h2>
+    <input type="hidden" id="editIndex" value="-1" />
+    <div class="row">
+      <div class="col">
+        <label>Nome</label><input id="name" />
+        <label>Package (ex: com.exemplo.app)</label><input id="packageName" />
+        <label>Versão (nome)</label><input id="versionName" />
+        <label>Version code (número)</label><input id="versionCode" type="number" />
+      </div>
+      <div class="col">
+        <label>Descrição</label><textarea id="description" rows="3"></textarea>
+        <label>URL do ícone</label><input id="icon" />
+        <label>URL do APK</label><input id="apk" />
+        <label>Tamanho (bytes)</label><input id="size" type="number" />
+      </div>
+    </div>
+    <button onclick="saveApp()">Salvar app</button>
+    <button class="secondary" onclick="resetForm()">Limpar</button>
+  </div>
+
+  <div class="card">
+    <h2>Apps cadastrados</h2>
+    <table>
+      <thead><tr><th>Nome</th><th>Package</th><th>Versão</th><th>Ações</th></tr></thead>
+      <tbody id="list"></tbody>
+    </table>
+    <div style="margin-top:12px;">
+      <button onclick="exportCatalog()">Exportar catalog.json</button>
+      <button class="secondary" onclick="importCatalog()">Importar catalog.json</button>
+      <input type="file" id="fileInput" accept="application/json" style="display:none" onchange="handleImport(event)" />
+    </div>
+  </div>
+</div>
+
+<script>
+const STORAGE_KEY = 'appstore_catalog_v1';
+let catalog = loadCatalog();
+
+function loadCatalog() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) return JSON.parse(raw);
+  } catch (e) {}
+  return { storeName: 'Minha Loja', baseUrl: '', apps: [] };
+}
+
+function persist() {
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(catalog));
+  render();
+}
+
+function render() {
+  document.getElementById('storeName').value = catalog.storeName || '';
+  document.getElementById('baseUrl').value = catalog.baseUrl || '';
+  const tbody = document.getElementById('list');
+  tbody.innerHTML = '';
+  (catalog.apps || []).forEach((app, idx) => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td>${escapeHtml(app.name || '')}</td>
+      <td>${escapeHtml(app.packageName || '')}</td>
+      <td>${escapeHtml(app.versionName || '')} (${app.versionCode || 0})</td>
+      <td>
+        <button class="secondary" onclick="editApp(${idx})">Editar</button>
+        <button class="danger" onclick="deleteApp(${idx})">Excluir</button>
+      </td>`;
+    tbody.appendChild(tr);
+  });
+}
+
+function escapeHtml(s){ return s.replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+function saveApp() {
+  const app = {
+    id: (document.getElementById('packageName').value || '').trim(),
+    name: document.getElementById('name').value.trim(),
+    packageName: document.getElementById('packageName').value.trim(),
+    versionName: document.getElementById('versionName').value.trim(),
+    versionCode: parseInt(document.getElementById('versionCode').value || '0', 10),
+    description: document.getElementById('description').value.trim(),
+    icon: document.getElementById('icon').value.trim(),
+    apk: document.getElementById('apk').value.trim(),
+    size: parseInt(document.getElementById('size').value || '0', 10)
+  };
+  if (!app.name || !app.packageName || !app.apk) {
+    alert('Preencha nome, package e URL do APK.');
+    return;
+  }
+  const idx = parseInt(document.getElementById('editIndex').value, 10);
+  if (idx >= 0) {
+    catalog.apps[idx] = app;
+  } else {
+    catalog.apps.push(app);
+  }
+  resetForm();
+  persist();
+}
+
+function editApp(idx) {
+  const app = catalog.apps[idx];
+  document.getElementById('editIndex').value = idx;
+  document.getElementById('name').value = app.name || '';
+  document.getElementById('packageName').value = app.packageName || '';
+  document.getElementById('versionName').value = app.versionName || '';
+  document.getElementById('versionCode').value = app.versionCode || 0;
+  document.getElementById('description').value = app.description || '';
+  document.getElementById('icon').value = app.icon || '';
+  document.getElementById('apk').value = app.apk || '';
+  document.getElementById('size').value = app.size || 0;
+  window.scrollTo(0, 0);
+}
+
+function deleteApp(idx) {
+  if (!confirm('Excluir este app?')) return;
+  catalog.apps.splice(idx, 1);
+  persist();
+}
+
+function resetForm() {
+  document.getElementById('editIndex').value = -1;
+  ['name','packageName','versionName','versionCode','description','icon','apk','size'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.value = '';
+  });
+}
+
+// save store settings on change
+document.addEventListener('DOMContentLoaded', () => {
+  render();
+  document.getElementById('storeName').addEventListener('change', e => { catalog.storeName = e.target.value; persist(); });
+  document.getElementById('baseUrl').addEventListener('change', e => { catalog.baseUrl = e.target.value; persist(); });
+});
+
+function exportCatalog() {
+  catalog.storeName = document.getElementById('storeName').value;
+  catalog.baseUrl = document.getElementById('baseUrl').value;
+  const blob = new Blob([JSON.stringify(catalog, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'catalog.json';
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+function importCatalog() {
+  document.getElementById('fileInput').click();
+}
+
+function handleImport(e) {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    try {
+      catalog = JSON.parse(ev.target.result);
+      persist();
+      alert('Catálogo importado.');
+    } catch (err) {
+      alert('Arquivo inválido.');
+    }
+  };
+  reader.readAsText(file);
+  e.target.value = '';
+}
+</script>
+</body>
+</html>
