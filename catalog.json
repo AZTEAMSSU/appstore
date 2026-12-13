@@ -13,6 +13,39 @@
       "size": 26238189
     },
     {
+      "id": "com.google.android.youtube.tv",
+      "name": "YouTube",
+      "packageName": "com.google.android.youtube.tv",
+      "versionName": "2.02.14",
+      "versionCode": 20214320,
+      "description": "",
+      "icon": "icons/com.google.android.youtube.tv.png",
+      "apk": "apps/YouTube 2.02.14.apk",
+      "size": 19501040
+    },
+    {
+      "id": "com.newone.tv",
+      "name": "ONE P2P",
+      "packageName": "com.newone.tv",
+      "versionName": "1.0.19",
+      "versionCode": 20,
+      "description": "",
+      "icon": "icons/com.newone.tv.png",
+      "apk": "apps/p2pnovo.apk",
+      "size": 36051339
+    },
+    {
+      "id": "org.smarttube.stable",
+      "name": "SmartTube",
+      "packageName": "org.smarttube.stable",
+      "versionName": "32.38",
+      "versionCode": 2428,
+      "description": "",
+      "icon": "icons/org.smarttube.stable.png",
+      "apk": "apps/smarttube_stable.apk",
+      "size": 34892480
+    },
+    {
       "id": "com.newone.tv",
       "name": "ONE P2P",
       "packageName": "com.newone.tv",
