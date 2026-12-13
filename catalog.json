@@ -1,4 +1,16 @@
 {
   "storeName": "Minha Loja TV",
-  "apps": []
+  "apps": [
+    {
+      "id": "com.lonelycatgames.Xplore",
+      "name": "X-plore",
+      "packageName": "com.lonelycatgames.Xplore",
+      "versionName": "4.28.32",
+      "versionCode": 42832,
+      "description": "",
+      "icon": "icons/com.lonelycatgames.Xplore.xml",
+      "apk": "apps/X-plore_4.28.32.apk",
+      "size": 7985810
+    }
+  ]
 }
