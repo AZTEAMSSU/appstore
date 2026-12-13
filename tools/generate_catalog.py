@@ -130,7 +130,7 @@ def main():
     ext_path = args.external
     if ext_path and os.path.exists(ext_path):
         try:
-            with open(ext_path, "r", encoding="utf-8") as f:
+            with open(ext_path, "r", encoding="utf-8-sig") as f:
                 ext_list = json.load(f)
             if isinstance(ext_list, dict):
                 ext_list = ext_list.get("apps", [])
