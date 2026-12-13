@@ -87,9 +87,11 @@ def main():
             version_code = 1
         icon_path = info.get("icon", "")
 
-        # copy apk
+        # copy apk (skip if already in destination)
         out_apk_name = fn
-        shutil.copy2(apk_path, os.path.join(out_apps, out_apk_name))
+        dest_apk = os.path.join(out_apps, out_apk_name)
+        if os.path.abspath(apk_path) != os.path.abspath(dest_apk):
+            shutil.copy2(apk_path, dest_apk)
 
         # extract icon
         icon_rel = ""
