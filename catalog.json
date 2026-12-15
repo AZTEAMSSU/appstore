@@ -2,6 +2,17 @@
   "storeName": "Minha Loja TV",
   "apps": [
     {
+      "id": "com.example.tvlauncher.painel",
+      "name": "TVBOX STUDIO ROM PAINEL",
+      "packageName": "com.example.tvlauncher.painel",
+      "versionName": "1.0",
+      "versionCode": 1,
+      "description": "",
+      "icon": "icons/com.example.tvlauncher.painel.png",
+      "apk": "apps/FuturisticTVLauncher-painel-release.apk",
+      "size": 81810660
+    },
+    {
       "id": "com.onetv.vu",
       "name": "OneTV VU",
       "packageName": "com.onetv.vu",
