@@ -2,6 +2,17 @@
   "storeName": "Minha Loja TV",
   "apps": [
     {
+      "id": "com.onetv.vu",
+      "name": "OneTV VU",
+      "packageName": "com.onetv.vu",
+      "versionName": "1.7",
+      "versionCode": 8,
+      "description": "",
+      "icon": "icons/com.onetv.vu.png",
+      "apk": "apps/IPTVVU.apk",
+      "size": 26238189
+    },
+    {
       "id": "com.google.android.youtube.tv",
       "name": "YouTube",
       "packageName": "com.google.android.youtube.tv",
@@ -44,6 +55,17 @@
       "icon": "icons/com.newone.tv.png",
       "apk": "apps/p2pnovo.apk",
       "size": 36051339
+    },
+    {
+      "id": "org.smarttube.stable",
+      "name": "SmartTube",
+      "packageName": "org.smarttube.stable",
+      "versionName": "32.97",
+      "versionCode": 2487,
+      "description": "",
+      "icon": "icons/org.smarttube.stable.png",
+      "apk": "apps/smarttube_stable.apk",
+      "size": 35556465
     },
     {
       "id": "com.newone.tv",
