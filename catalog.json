@@ -2,15 +2,15 @@
   "storeName": "Minha Loja TV",
   "apps": [
     {
-      "id": "com.aurora.store",
-      "name": "Aurora Store",
-      "packageName": "com.aurora.store",
-      "versionName": "4.8.6",
-      "versionCode": 78,
+      "id": "com.newone.ibo",
+      "name": "NewOne IBO",
+      "packageName": "com.newone.ibo",
+      "versionName": "3.9",
+      "versionCode": 39,
       "description": "",
-      "icon": "icons/com.aurora.store.xml",
-      "apk": "apps/AuroraStore-4.8.6.apk",
-      "size": 10003920
+      "icon": "icons/com.newone.ibo.png",
+      "apk": "apps/IBOIPTV.apk",
+      "size": 27325104
     },
     {
       "id": "com.google.android.youtube.tv",
