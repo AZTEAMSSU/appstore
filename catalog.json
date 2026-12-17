@@ -2,6 +2,17 @@
   "storeName": "Minha Loja TV",
   "apps": [
     {
+      "id": "com.aurora.store",
+      "name": "Aurora Store",
+      "packageName": "com.aurora.store",
+      "versionName": "4.8.6",
+      "versionCode": 78,
+      "description": "",
+      "icon": "icons/com.aurora.store.xml",
+      "apk": "apps/AuroraStore-4.8.6.apk",
+      "size": 10003920
+    },
+    {
       "id": "com.google.android.youtube.tv",
       "name": "YouTube",
       "packageName": "com.google.android.youtube.tv",
